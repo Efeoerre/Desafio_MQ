@@ -1,0 +1,236 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Helvetica, sans-serif, sans-serif;
+    background-color: #767676;
+    background-image: url("../imagenes/Fondo\ relojes\ .png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: right;
+
+}
+
+.container {
+    display: grid;
+    grid-template-areas:
+        "navigation"
+        "filters"
+        "products"
+        "footer";
+    grid-template-columns: 1fr;
+    row-gap: 0rem;
+    min-height: 100vh;
+}
+
+
+.navigation {
+    grid-area: navigation;
+    background-color: #000000;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.logo {
+    height: 60px;
+    display: block;
+
+}
+
+
+.filters {
+    grid-area: filters;
+    padding: 5rem;
+    background-color: #c2c2c2;
+    border-radius: 1px;
+    background-image: url("../imagenes/side.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.hamburger {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+}
+
+.filters,
+h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    list-style: none;
+}
+
+.filters ul {
+    list-style: none;
+    padding: 0;
+}
+
+.filters li {
+    margin-bottom: 1.6rem;
+}
+
+.filters a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: color 0.2s;
+    display: block;
+    margin-bottom: 30px;
+
+}
+
+.filters a:hover {
+    color: #c2c2c2;
+}
+
+
+.products {
+    grid-area: products;
+    display: grid;
+    gap: 2rem;
+    padding: 3rem;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.product {
+    text-align: center;
+    background-color: white;
+    border-radius: 5px;
+    padding: 1rem
+}
+
+.product img {
+
+    width: 100%;
+    max-width: 200px;
+    border-radius: 1px;
+    transition: transform 0.3s ease;
+}
+
+.product img:hover {
+    transform: scale(1.5);
+    cursor: pointer;  
+    }
+
+.product h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+.product p {
+    color: #333;
+    font-size: 1.1rem;
+
+}
+
+.product button {
+    margin-top: 1rem;
+    padding: 10px 20px;
+    background-color: #006e62;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+
+}
+
+.product button:hover {
+    background-color: #84878b;
+    transform: scale(1.03);
+    box-shadow: 0px 3px 10px #fc52524d;
+    transition: color 0.3s;
+
+}
+
+
+.footer {
+    grid-area: footer;
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 1rem;
+}
+
+
+
+.container {
+    grid-template-areas:
+        "navigation"
+        "filters"
+        "products"
+        "footer";
+    grid-template-columns: 1fr;
+}
+
+.products {
+    grid-template-columns: 1fr;
+}
+
+
+@media (min-width: 576px) {
+    .container {
+        grid-template-areas:
+            "navigation navigation"
+            "filters products"
+            "filters products"
+            "footer footer";
+        grid-template-columns: 1fr 5fr;
+        min-height: 100vh;
+    }
+
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+
+.filters {
+    display: flex;
+    flex-direction: column; 
+    justify-content: space-between; 
+    min-height: 100%; 
+}
+
+.hamburger {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    margin: 10px 0;
+}
+
+
+
+@media (min-width: 576px) {
+    .filters {
+        display: block;
+    }
+
+    .hamburger {
+        display: none;
+    }
+}
+
+@media (max-width: 575px) {
+    .filters {
+        display: none; 
+    }
+}
